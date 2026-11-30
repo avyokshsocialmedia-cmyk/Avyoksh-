@@ -1,0 +1,336 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Clothing product published by a seller to the Avyoksh storefront.",
+      "type": "object",
+      "properties": {
+        "sellerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the seller who published this product.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Product display title.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "description": "Storefront filter category slug.",
+          "enum": ["mens", "womens", "ethnic", "casual"]
+        },
+        "categoryLabel": {
+          "type": "string",
+          "description": "Human-readable category label (e.g. Kurti, Saree, Shirt).",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "productCode": {
+          "type": "string",
+          "description": "Optional seller SKU or product code.",
+          "maxLength": 60
+        },
+        "isFreeProduct": {
+          "type": "boolean",
+          "description": "Whether the product is marked as Free (Rs 0)."
+        },
+        "mrp": {
+          "type": "number",
+          "description": "Original MRP in INR."
+        },
+        "price": {
+          "type": "number",
+          "description": "Selling price in INR (0 if isFreeProduct is true)."
+        },
+        "stock": {
+          "type": "number",
+          "description": "Available inventory count."
+        },
+        "keywords": {
+          "type": "string",
+          "description": "Optional search keywords/tags up to 500 characters.",
+          "maxLength": 500
+        },
+        "sizes": {
+          "type": "array",
+          "description": "Available garment sizes (1 to 20 entries)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Material, fit, color, and wash instructions.",
+          "maxLength": 2000
+        },
+        "mainPhotoUrl": {
+          "type": "string",
+          "description": "Compressed main product photo URL or data URL.",
+          "minLength": 1,
+          "maxLength": 260000
+        },
+        "photoCount": {
+          "type": "number",
+          "description": "Number of gallery photos uploaded (1 to 5)."
+        },
+        "colors": {
+          "type": "array",
+          "description": "List of color variant objects { name, hex, hasPhoto }."
+        },
+        "videoUrl": {
+          "type": "string",
+          "description": "Optional uploaded product video URL.",
+          "maxLength": 500
+        },
+        "videoName": {
+          "type": "string",
+          "description": "Optional uploaded product video filename.",
+          "maxLength": 140
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when product was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when product was last updated."
+        }
+      },
+      "required": [
+        "sellerId",
+        "name",
+        "category",
+        "categoryLabel",
+        "isFreeProduct",
+        "mrp",
+        "price",
+        "stock",
+        "sizes",
+        "description",
+        "mainPhotoUrl",
+        "photoCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductMedia": {
+      "title": "ProductMedia",
+      "description": "Individual gallery or color-variant photo belonging to a product.",
+      "type": "object",
+      "properties": {
+        "sellerId": {
+          "type": "string",
+          "description": "UID of the seller owning the parent product.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["gallery", "color"]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "isMain": {
+          "type": "boolean"
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 350000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["sellerId", "kind", "label", "isMain", "dataUrl", "createdAt"]
+    },
+    "StoreCatalogMeta": {
+      "title": "StoreCatalogMeta",
+      "description": "Tracks one-time seeding state of starter products so edits/deletes remain permanent.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean",
+          "description": "True once initial starter clothing items have been seeded into Firestore."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the seller/admin who initialized the catalog.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "ownerId", "createdAt"]
+    },
+    "CustomerOrder": {
+      "title": "CustomerOrder",
+      "description": "Cash-on-Delivery clothing order placed by a customer, including delivery address PII strictly restricted to seller/admin.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "productImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260000
+        },
+        "selectedSize": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "selectedColor": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "deliveryCharge": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["COD"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "shipped", "delivered", "cancelled"]
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "mobile": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 15
+        },
+        "whatsapp": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 15
+        },
+        "houseNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "roadArea": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "landmark": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "district": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[0-9]{6}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderCode",
+        "productId",
+        "sellerId",
+        "productName",
+        "productImage",
+        "selectedSize",
+        "quantity",
+        "unitPrice",
+        "deliveryCharge",
+        "totalAmount",
+        "paymentMethod",
+        "status",
+        "fullName",
+        "mobile",
+        "whatsapp",
+        "houseNo",
+        "roadArea",
+        "city",
+        "district",
+        "state",
+        "pincode",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog of clothing products; writable by verified sellers for their own items or bootstrapped store admin."
+    },
+    "/products/{productId}/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/ProductMedia" },
+      "description": "Subcollection of compressed product gallery and color-variant photos gated by parent Product ownership or admin."
+    },
+    "/storeMeta/{docId}": {
+      "schema": { "$ref": "#/entities/StoreCatalogMeta" },
+      "description": "Store catalog initialization marker (storeMeta/catalog) ensuring starter products stay permanently editable and deletable."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/CustomerOrder" },
+      "description": "Customer COD orders with delivery address PII; readable/updatable/deletable strictly by store admin or product seller."
+    }
+  }
+}

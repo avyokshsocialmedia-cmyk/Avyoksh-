@@ -1,0 +1,6 @@
+{
+  "name": "Avyoksh",
+  "description": "Avyoksh कपड़ा स्टोर और सेलर ऐप — सीधे ऑनलाइन कपड़े खरीदें।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
